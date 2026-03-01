@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://pl4cs3o46bcu"]
+
+[ext_resource type="Script" uid="uid://bko0xv8cbgard" path="res://scripts/enemy_bullet.gd" id="1_d2qol"]
+
+[sub_resource type="Gradient" id="Gradient_6qi02"]
+colors = PackedColorArray(0.7, 0, 0, 1, 0.7, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_d2qol"]
+gradient = SubResource("Gradient_6qi02")
+width = 10
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qi02"]
+size = Vector2(10, 20)
+
+[node name="EnemyBullet" type="Area2D"]
+script = ExtResource("1_d2qol")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1, 21)
+texture = SubResource("GradientTexture1D_d2qol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_6qi02")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
